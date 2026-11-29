@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Adeel ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:linear-gradient(135deg,#ffe0ec,#fff3d9);font-family:Arial;text-align:center;color:#63334b}
+main{max-width:700px;margin:auto}
+.card{background:#fff;border-radius:22px;padding:25px 16px;margin:18px auto;box-shadow:0 5px 20px #b66a8840}
+.hidden{display:none}
+h1,h2{color:#c33d75}
+p{line-height:1.6}
+button{background:#d94d86;color:white;border:0;border-radius:25px;padding:12px 18px;margin:7px;font-size:16px}
+input{padding:12px;border:1px solid pink;border-radius:10px}
+.gift{display:inline-block;background:#ffe1ed;padding:16px;margin:6px;border-radius:15px}
+</style>
+</head>
+<body>
+<main>
+
+<section id="lock" class="card">
+<h1>🔐 A Little Birthday Surprise</h1>
+<p>Enter our special date to open your surprise.</p>
+<input id="pass" placeholder="Enter password" inputmode="numeric">
+<br><button onclick="unlock()">Open My Surprise ❤️</button>
+<p id="error"></p>
+</section>
+
+<section id="welcome" class="card hidden">
+<h1>Happy Birthday, Adeel! 🎂</h1>
+<p>Today is all about you. Get ready for 10 little surprises!</p>
+<button onclick="show('letter')">Start ✨</button>
+</section>
+
+<section id="letter" class="card hidden">
+<h2>1. A Birthday Letter 💌</h2>
+<p>On your special day, I wish you endless happiness, success, peace and countless reasons to smile. May every dream you carry find its way to you. Keep shining!</p>
+<button onclick="show('gifts')">Next surprise</button>
+</section>
+
+<section id="gifts" class="card hidden">
+<h2>2. Mystery Gifts 🎁</h2>
+<div class="gift" onclick="msg('A pocket full of happiness! 😊')">Gift 1</div>
+<div class="gift" onclick="msg('A wish for your success! 🌟')">Gift 2</div>
+<div class="gift" onclick="msg('A thousand reasons to smile! 💗')">Gift 3</div>
+<div class="gift" onclick="msg('Lots of good wishes! 🎉')">Gift 4</div>
+<p id="giftmsg"></p>
+<button onclick="show('envelopes')">Continue</button>
+</section>
+
+<section id="envelopes" class="card hidden">
+<h2>3. Secret Envelopes ✉️</h2>
+<div class="gift" onclick="msg2('May your year be full of beautiful beginnings.')">Open 1</div>
+<div class="gift" onclick="msg2('May all your dreams come closer.')">Open 2</div>
+<div class="gift" onclick="msg2('May laughter visit you every day.')">Open 3</div>
+<div class="gift" onclick="msg2('May kindness always surround you.')">Open 4</div>
+<p id="envmsg"></p>
+<button onclick="show('dua')">Next</button>
+</section>
+
+<section id="dua" class="card hidden">
+<h2>4. A Special Dua 🤲</h2>
+<p>May Allah bless you with good health, a peaceful heart, success, happiness and a bright future. Ameen.</p>
+<button onclick="show('quiz')">Next surprise</button>
+</section>
+
+<section id="quiz" class="card hidden">
+<h2>5. Our Cute Little Quiz 💗</h2>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+</section>
+
+<section id="wish" class="card hidden">
+<h2>6. Make a Wish 🌠</h2>
+<p>Close your eyes for a moment and make a birthday wish.</p>
+<button onclick="show('memory')">My wish is made</button>
+</section>
+
+<section id="memory" class="card hidden">
+<h2>7. A Sweet Memory 💞</h2>
+<p>Some moments become beautiful memories. May the coming year bring you many more special moments.</p>
+<button onclick="show('compliment')">Next</button>
+</section>
+
+<section id="compliment" class="card hidden">
+<h2>8. A Little Appreciation 🌹</h2>
+<p>You deserve happiness, respect, success and all the good things life has to offer.</p>
+<button onclick="show('hearts')">Next surprise</button>
+</section>
+
+<section id="hearts" class="card hidden">
+<h2>9. Happiness Shower 💕</h2>
+<p style="font-size:35px">💗 💖 💕 💝 💓 💞</p>
+<p>Sending you lots of happiness and positive vibes!</p>
+<button onclick="show('final')">Final surprise</button>
+</section>
+
+<section id="final" class="card hidden">
+<h1>10. Happy Birthday Adeel! 🎂</h1>
+<p>May this new chapter bring you everything your heart is hoping for. Keep smiling, keep growing and make wonderful memories. Have the best birthday! ❤️</p>
+<p>🎉 🎈 🎁 💗</p>
+</section>
+
+</main>
+<script>
+const ids=['lock','welcome','letter','gifts','envelopes','dua','quiz','wish','memory','compliment','hearts','final'];
+function show(id){ids.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function unlock(){if(document.getElementById('pass').value==='03022026')show('welcome');else document.getElementById('error').textContent='Try again 💗'}
+function msg(t){document.getElementById('giftmsg').textContent=t}
+function msg2(t){document.getElementById('envmsg').textContent=t}
+const questions=[
+['Hamari first meet-up date kya hai?',['3 February 2026 ❤️','14 February 2026','1 January 2026'],'A sweet memory to remember! ❤️'],
+['Ek special moment kya choose karoge?',['Long walk','Coffee date','Endless conversations','Beautiful memories'],'Har choice special hai! 💗'],
+['Hamari story ka pyara hissa kya hai?',['First meeting','Sweet conversations','Little surprises','Every moment'],'Little moments make lovely memories! ✨'],
+['Meri taraf se birthday gift kya hai?',['Sweet letter','Surprise website','Lots of duas','Ye sab!'],'Ye saare surprises tumhare liye! 🎁'],
+['Ek birthday wish kya hogi?',['Hamesha khush rehna','Beautiful memories','Dreams complete hona','Ye sab!'],'Happy Birthday, Adeel! ❤️']
+];
+let q=0;
+function render(){
+document.getElementById('progress').textContent='Question '+(q+1)+' of 5';
+document.getElementById('question').textContent=questions[q][0];
+document.getElementById('feedback').textContent='';
+let box=document.getElementById('answers');box.innerHTML='';
+questions[q][1].forEach(a=>{
+let b=document.createElement('button');b.textContent=a;
+b.onclick=()=>{
+document.getElementById('feedback').textContent=questions[q][2];
+box.innerHTML='';
+let n=document.createElement('button');n.textContent=q===4?'Finish quiz':'Next question';
+n.onclick=()=>{q++;if(q<5)render();else show('wish')};
+box.appendChild(n);
+};box.appendChild(b);
+});
+}
+render();
+</script>
+</body>
+  </html>
+  
